@@ -19,11 +19,13 @@ jobs:
       - run: cargo test --locked
       - name: Build without the updater
         run: cargo build --locked --no-default-features -p appimage-integrator
-      - name: Upload CLI binary
+      - name: Compress CLI binary
+        run: tar -czf appimage-integrator-cli.tar.gz -C target/debug appimage-integrator
+      - name: Upload CLI artifact
         uses: actions/upload-artifact@v7
         with:
           name: appimage-integrator-cli
-          path: target/debug/appimage-integrator
+          path: appimage-integrator-cli.tar.gz
           if-no-files-found: error
 
   gui:
@@ -37,9 +39,11 @@ jobs:
       - run: cargo clippy --locked --all-targets -p appimage-integrator-gui -- -D warnings
       - run: cargo test --locked -p appimage-integrator-gui
       - run: cargo build --locked -p appimage-integrator-gui
-      - name: Upload GUI binary
+      - name: Compress GUI binary
+        run: tar -czf appimage-integrator-gui.tar.gz -C target/debug appimage-integrator-gui
+      - name: Upload GUI artifact
         uses: actions/upload-artifact@v7
         with:
           name: appimage-integrator-gui
-          path: target/debug/appimage-integrator-gui
+          path: appimage-integrator-gui.tar.gz
           if-no-files-found: error
